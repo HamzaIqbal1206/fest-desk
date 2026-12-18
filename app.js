@@ -689,6 +689,41 @@ document.addEventListener('submit', e => {
   });
 });
 
+// ---------- Installing ----------
+
+let installPrompt = null;
+function showInstall() {
+  const box = $('#install'), ua = navigator.userAgent;
+  box.hidden = matchMedia('(display-mode: standalone)').matches || !/Android/i.test(ua);
+  if (box.hidden) return;
+  if (installPrompt) {
+    box.innerHTML = '<p>Install Fest Desk to share screenshots to it from WhatsApp.</p><button type="button" class="btn main" data-do="install">Install Fest Desk</button>';
+    return;
+  }
+  const inside = /; wv\)|FBAN|FBAV|Instagram/.test(ua);
+  const other = /SamsungBrowser|Firefox|OPR\/|EdgA|MiuiBrowser|UCBrowser/.test(ua);
+  box.innerHTML = `<p>${inside ? 'This page is open inside another app, which cannot install it. Open this address in Chrome.'
+    : other ? 'This is not Chrome. Open this address in Chrome to install Fest Desk.'
+      : 'To install, tap the three dots at the top right of Chrome, then "Add to Home screen" or "Install app". If neither is there, check that this is not an Incognito tab.'}</p>
+    <button type="button" class="btn" data-do="copy-address">Copy address</button>`;
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; showInstall(); });
+addEventListener('appinstalled', () => { $('#install').hidden = true; toast('Installed. Open Fest Desk from your home screen.'); });
+actions.install = async () => {
+  const p = installPrompt;
+  installPrompt = null;
+  await p.prompt();
+  await p.userChoice;
+  showInstall();
+};
+actions['copy-address'] = async () => {
+  try {
+    await navigator.clipboard.writeText(location.origin + location.pathname);
+    toast('Address copied. Paste it into Chrome.');
+  } catch { toast('Copy the address from the bar at the top.'); }
+};
+showInstall();
+
 // ---------- Start ----------
 
 async function openShared() {

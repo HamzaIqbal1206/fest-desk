@@ -58,6 +58,8 @@ form.empty { justify-items: stretch; }
 .error, .alert { color: var(--red); font-weight: 500; }
 .alert { background: #fdeceb; padding: 10px 12px; border-radius: 8px; }
 
+#install { background: #fff3cc; padding: 14px 16px; display: grid; gap: 10px; }
+
 #tabs { position: fixed; inset: auto 0 0; background: var(--white); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 2; }
 #tabs div { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 640px; margin: auto; }
 #tabs button { min-height: 60px; text-align: center; font-weight: 600; color: var(--soft); border-top: 4px solid transparent; }
