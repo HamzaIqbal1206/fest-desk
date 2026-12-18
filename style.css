@@ -1,7 +1,7 @@
 /* A motorway sign at the top, a road down the install steps, and quiet everywhere else. */
 :root {
-  --blue: #2a45e0; --ink: #12172b; --soft: #4c5470; --yellow: #ffb21e;
-  --sky: #dfe5ff; --ground: #f3f5fc; --road: #12172b; --white: #fff;
+  --evergreen: #1f2f16; --ink: #1f2f16; --soft: #675d53; --sage: #7a9b76; --bordeaux: #5a2328;
+  --sky: #d5e1d2; --ground: #f3f5f0; --road: #124559; --white: #fff;
   font-family: Barlow, system-ui, sans-serif; font-size: 18px; line-height: 1.5;
   color: var(--ink); background: var(--ground);
 }
@@ -13,9 +13,9 @@ h2 { font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.12; font-weight: 700;
 
 .sky { background: var(--sky); padding: clamp(14px, 4vw, 48px) clamp(14px, 4vw, 48px) 0; overflow: hidden; }
 .sign {
-  max-width: 1080px; margin: auto; background: var(--blue); color: var(--white);
+  max-width: 1080px; margin: auto; background: var(--evergreen); color: var(--white);
   border-radius: 26px; padding: clamp(26px, 6vw, 64px); padding-bottom: 0;
-  box-shadow: inset 0 0 0 8px var(--blue), inset 0 0 0 12px var(--white);
+  box-shadow: inset 0 0 0 8px var(--evergreen), inset 0 0 0 12px var(--white);
   display: grid; gap: 32px; border-bottom-left-radius: 0; border-bottom-right-radius: 0;
 }
 .words { display: grid; gap: 18px; justify-items: start; align-content: center; padding-top: 10px; }
@@ -23,10 +23,10 @@ h1 { font-size: clamp(3.4rem, 15vw, 7rem); line-height: .92; font-weight: 700; l
 .words p { font-size: clamp(1.15rem, 3.4vw, 1.45rem); line-height: 1.35; max-width: 26ch; font-weight: 500; }
 .words .small { font-size: 1rem; max-width: none; font-weight: 400; }
 .download {
-  background: var(--yellow); color: var(--ink); font-weight: 700; font-size: 1.25rem; text-decoration: none;
+  background: var(--sage); color: #10180b; font-weight: 700; font-size: 1.25rem; text-decoration: none;
   padding: 16px 26px; border-radius: 12px; margin-top: 6px;
 }
-.download:hover { background: #ffc24a; }
+.download:hover { background: #8dad89; }
 .download:focus-visible { outline-color: var(--white); }
 .sign img { width: min(270px, 72%); margin: 0 auto; border: 8px solid var(--ink); border-bottom: 0; border-radius: 34px 34px 0 0; aspect-ratio: 720 / 1080; object-fit: cover; object-position: top; }
 
@@ -36,16 +36,16 @@ ol { list-style: none; counter-reset: step; padding: 0; margin-top: 36px; displa
 ol::before { content: ''; position: absolute; left: 24px; top: 10px; bottom: 10px; width: 6px; background: repeating-linear-gradient(var(--white) 0 22px, transparent 22px 42px); }
 li { counter-increment: step; position: relative; padding: 0 0 36px 78px; }
 li:last-child { padding-bottom: 0; }
-li::before { content: counter(step); position: absolute; left: 0; top: -4px; width: 54px; height: 54px; display: grid; place-items: center; background: var(--blue); border-radius: 10px; box-shadow: inset 0 0 0 3px var(--blue), inset 0 0 0 5px var(--white), 0 0 0 8px var(--road); font-size: 1.5rem; font-weight: 700; }
+li::before { content: counter(step); position: absolute; left: 0; top: -4px; width: 54px; height: 54px; display: grid; place-items: center; background: var(--evergreen); border-radius: 10px; box-shadow: inset 0 0 0 3px var(--evergreen), inset 0 0 0 5px var(--white), 0 0 0 8px var(--road); font-size: 1.5rem; font-weight: 700; }
 h3 { font-size: 1.35rem; line-height: 1.25; font-weight: 600; margin-bottom: 4px; }
-li p { max-width: 46ch; color: #cfd5ea; }
+li p { max-width: 46ch; color: #d5e3e9; }
 
 .feature { max-width: 1080px; margin: auto; padding: clamp(48px, 9vw, 104px) clamp(20px, 5vw, 48px) 0; display: grid; gap: 32px; align-items: center; }
 .feature div { display: grid; gap: 14px; max-width: 34rem; }
 .feature p { color: var(--soft); }
 .feature img { width: min(280px, 78%); margin-inline: auto; border: 8px solid var(--ink); border-radius: 34px; }
 
-footer { margin-top: clamp(56px, 9vw, 104px); padding: 32px clamp(20px, 5vw, 48px) 44px; border-top: 6px solid var(--blue); }
+footer { margin-top: clamp(56px, 9vw, 104px); padding: 32px clamp(20px, 5vw, 48px) 44px; border-top: 6px solid var(--bordeaux); }
 footer p { max-width: 1080px; margin-inline: auto; color: var(--soft); font-size: 1rem; }
 footer p + p { margin-top: 8px; }
 
