@@ -2,24 +2,65 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#00614a">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2a45e0">
 <meta name="robots" content="noindex">
-<script>if (location.protocol === "http:" && location.hostname !== "localhost") location.replace(location.href.replace("http:", "https:"));</script>
-<title>Fest Desk</title>
-<link rel="manifest" href="manifest.webmanifest">
+<title>Fest Desk for Android</title>
+<meta name="description" content="Payments, groups and bus seats for the fest trip, kept in one sheet.">
+<meta property="og:title" content="Fest Desk for Android">
+<meta property="og:description" content="Payments, groups and bus seats for the fest trip. Download the app here.">
+<meta property="og:image" content="https://www.hamzaiqbal.live/fest-desk/preview.jpg">
+<meta property="og:url" content="https://www.hamzaiqbal.live/fest-desk/">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header id="sign"></header>
-<div id="install" hidden></div>
-<main id="view"></main>
-<nav id="tabs" aria-label="Sections" hidden></nav>
-<dialog id="sheet"></dialog>
-<div id="toast" role="status" aria-live="polite"></div>
-<script src="app.js"></script>
+<header class="sky">
+  <div class="sign">
+    <div class="words">
+      <h1>Fest Desk</h1>
+      <p>Save a payment from WhatsApp in a few taps. Keep groups together. Fill the bus.</p>
+      <a class="download" href="https://github.com/HamzaIqbal1206/fest-desk/releases/latest/download/FestDesk.apk">Download for Android</a>
+      <p class="small">Free, 22 MB, for Android 8 or newer</p>
+    </div>
+    <img src="bus.webp" width="720" height="1480" alt="A bus seat map in Fest Desk, with each group in its own colour">
+  </div>
+</header>
+
+<main>
+  <section class="install" aria-labelledby="install-title">
+    <h2 id="install-title">Install it on your phone</h2>
+    <ol>
+      <li><h3>Download the app</h3><p>Open this page on your phone in Chrome and tap Download for Android. If Chrome asks about the file, choose to download it.</p></li>
+      <li><h3>Open the file</h3><p>Tap FestDesk.apk when it finishes. If Android stops you, tap Settings, allow installs from Chrome, then go back and tap Install.</p></li>
+      <li><h3>Connect to the sheet</h3><p>Open Fest Desk and paste the link and key from the trip organiser, then tap Connect. Nothing shows without them.</p></li>
+    </ol>
+  </section>
+
+  <section class="feature">
+    <div>
+      <h2>Add someone straight from WhatsApp</h2>
+      <p>Copy their message. Then share their payment screenshot to Fest Desk and tap Paste copied message. The name, number and CNIC fill themselves in, and the app reads the amount, date and time from the screenshot for you to check.</p>
+      <p>The screenshot is named and stored for you, and the details go into the Google Sheet. With no internet, the app holds the entry and sends it later.</p>
+    </div>
+    <img src="add.webp" width="720" height="1480" loading="lazy" alt="The Add person screen, filled in from a WhatsApp message">
+  </section>
+
+  <section class="feature flip">
+    <div>
+      <h2>Find anyone, and see what is missing</h2>
+      <p>Search by name, ID, number or CNIC. Filters show who still needs an amount, a screenshot, a group or a seat.</p>
+      <p>Each person has an ID such as P001, and each group has one such as G01. They match the sheet.</p>
+    </div>
+    <img src="people.webp" width="720" height="1480" loading="lazy" alt="The list of people with their IDs, amounts and groups">
+  </section>
+</main>
+
+<footer>
+  <p>Fest Desk is a private tool for our trip team, and it is not an official app of any university or event. The people in these pictures are made up.</p>
+  <p>If someone gave you the link and key, keep them to yourself. They open everyone's details.</p>
+</footer>
 </body>
 </html>
